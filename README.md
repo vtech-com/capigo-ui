@@ -209,7 +209,10 @@ Every other prop, `className` included, goes to the root `span`.
 One export, `ConfirmationDialog`, built on `AlertDialog`. Shadcn's footer stacks its buttons in a
 column below `sm` with the primary action on top; here the footer stays on one row at every
 width, right-aligned, confirm last, buttons at natural width. Typed mode puts the Esc hint on
-the left of the same row.
+the left of the same row. In typed mode the dialog reads top to bottom: the message and warning,
+then `children`, then the "Type <phrase> to confirm." prompt directly above its input. The copy
+button uses the clipboard API, and on plain http copies through a textarea placed inside the
+dialog, so the focus trap cannot drop its selection.
 
 | Prop | Type | Default | Purpose |
 |---|---|---|---|
@@ -221,13 +224,13 @@ the left of the same row.
 | `confirmVariant` | `"default" \| "destructive"` | `"destructive"` typed, `"default"` simple | The confirm button look. |
 | `busy` | `boolean` | `false` | External pending state: disables both buttons. |
 | `confirmDisabled` | `boolean` | `false` | Disables confirm only. |
-| `children` | `ReactNode` | — | Extra content between the message and the input. |
+| `children` | `ReactNode` | — | Extra content, such as a reason field, between the message and the type-to-confirm prompt. |
 | `contentTestId`, `confirmTestId`, `testIdPrefix` | `string` | `"confirmation-dialog"`, `"confirm-button"`, none | `data-testid`s; the prefix adds `<prefix>-cancel`. |
 | `title`, `confirmButtonText`, `cancelButtonText` | `string` | `"Delete"`, `"Confirm"`, `"Cancel"` | Labels. |
 | `irreversibleWarningText` | `string` | typed: `"This action cannot be undone."`; simple: none | Warning line. |
 | `typeToConfirmPrefixText`, `typeToConfirmSuffixText` | `string` | `"Type"`, `"to confirm."` | Text around the phrase. |
 | `copyConfirmTextAriaLabel`, `copiedAriaLabel` | `string` | `"Copy confirmation text"`, `"Copied"` | Copy button names. |
-| `inputLabel`, `inputAriaLabel` | `string` | `"Type confirmation text"` | The input's label. |
+| `inputLabel`, `inputAriaLabel` | `string` | `"Type confirmation text"` | The input's accessible label; the prompt above it is the visible one. |
 | `escHintText` | `string` | `"Press ESC to cancel."` | Typed-mode hint. |
 
 All text defaults are English; pass translated strings.

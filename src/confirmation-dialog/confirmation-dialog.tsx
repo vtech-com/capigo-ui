@@ -86,6 +86,7 @@ function ConfirmationDialog({
   testIdPrefix,
 }: ConfirmationDialogProps) {
   const inputId = useId();
+  const promptId = useId();
   const [value, setValue] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -113,10 +114,9 @@ function ConfirmationDialog({
     }
   };
 
-  const copyToClipboard = async (text: string) => {
+  const copyToClipboard = async (text: string, button: HTMLElement) => {
     if (!text) return false;
 
-    // Preferred API (will throw/deny if not allowed; fallback will still run)
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
       try {
         await navigator.clipboard.writeText(text);
@@ -126,30 +126,31 @@ function ConfirmationDialog({
       }
     }
 
-    // Fallback for insecure contexts or denied permissions
+    // Plain http has no clipboard API, so fall back to execCommand.
     try {
       const textarea = document.createElement("textarea");
       textarea.value = text;
       textarea.setAttribute("readonly", "");
       textarea.style.position = "absolute";
       textarea.style.left = "-9999px";
-      document.body.appendChild(textarea);
+      // Beside the button, not on <body>: the dialog's focus trap would pull focus back and drop the selection.
+      (button.parentElement ?? document.body).appendChild(textarea);
 
       const selection = document.getSelection();
       const originalRange =
         selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
 
-      textarea.select();
+      textarea.focus();
+      textarea.setSelectionRange(0, textarea.value.length);
       const success = document.execCommand("copy");
+      textarea.remove();
+      button.focus();
 
       if (originalRange) {
         selection?.removeAllRanges();
         selection?.addRange(originalRange);
-      } else {
-        selection?.removeAllRanges();
       }
 
-      document.body.removeChild(textarea);
       return success;
     } catch (error) {
       console.error("Failed to copy via fallback", error);
@@ -157,9 +158,9 @@ function ConfirmationDialog({
     }
   };
 
-  const handleCopy = async () => {
+  const handleCopy = async (event: React.MouseEvent<HTMLButtonElement>) => {
     if (!confirmText) return;
-    const success = await copyToClipboard(confirmText);
+    const success = await copyToClipboard(confirmText, event.currentTarget);
     if (success) {
       setCopied(true);
       setTimeout(() => setCopied(false), 3600);
@@ -207,34 +208,6 @@ function ConfirmationDialog({
                   {irreversibleWarningText}
                 </p>
               ) : null}
-              {typed ? (
-                <div className="flex items-center gap-2">
-                  <span>{typeToConfirmPrefixText}</span>
-                  <span
-                    data-testid="confirmation-text"
-                    className="rounded-md bg-muted px-2 py-1 text-sm font-medium font-mono select-all"
-                  >
-                    {confirmText}
-                  </span>
-                  <Button
-                    type="button"
-                    size="icon"
-                    variant="ghost"
-                    className="h-8 w-8"
-                    onClick={handleCopy}
-                    aria-label={
-                      copied ? copiedAriaLabel : copyConfirmTextAriaLabel
-                    }
-                  >
-                    {copied ? (
-                      <Check className="h-4 w-4" />
-                    ) : (
-                      <Copy className="h-4 w-4" />
-                    )}
-                  </Button>
-                  <span>{typeToConfirmSuffixText}</span>
-                </div>
-              ) : null}
             </div>
           </AlertDialogDescription>
         </AlertDialogHeader>
@@ -243,7 +216,33 @@ function ConfirmationDialog({
 
         {typed ? (
           <div className="flex flex-col gap-2">
-            <Label htmlFor={inputId}>{inputLabel}</Label>
+            <div id={promptId} className="flex items-center gap-2 text-sm">
+              <span>{typeToConfirmPrefixText}</span>
+              <span
+                data-testid="confirmation-text"
+                className="rounded-md bg-muted px-2 py-1 text-sm font-medium font-mono select-all"
+              >
+                {confirmText}
+              </span>
+              <Button
+                type="button"
+                size="icon"
+                variant="ghost"
+                className="h-8 w-8"
+                onClick={handleCopy}
+                aria-label={copied ? copiedAriaLabel : copyConfirmTextAriaLabel}
+              >
+                {copied ? (
+                  <Check className="h-4 w-4" />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
+              </Button>
+              <span>{typeToConfirmSuffixText}</span>
+            </div>
+            <Label htmlFor={inputId} className="sr-only">
+              {inputLabel}
+            </Label>
             <Input
               id={inputId}
               data-testid="confirmation-input"
@@ -251,6 +250,7 @@ function ConfirmationDialog({
               onChange={(event) => setValue(event.target.value)}
               placeholder={confirmText}
               aria-label={inputAriaLabel}
+              aria-describedby={promptId}
               disabled={pending}
             />
           </div>

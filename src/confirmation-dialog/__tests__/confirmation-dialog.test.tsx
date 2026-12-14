@@ -62,6 +62,74 @@ describe("ConfirmationDialog", () => {
     )
     expect(writeText).toHaveBeenCalledWith(confirmText)
   })
+  it("copies through a textarea inside the dialog when the clipboard API is missing", async () => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: undefined,
+      writable: true,
+      configurable: true,
+    })
+    let copiedText: string | null = null
+    let insideDialog = false
+    const execCommand = vi.fn(() => {
+      const active = document.activeElement as HTMLTextAreaElement | null
+      copiedText = active?.value.slice(active.selectionStart, active.selectionEnd) ?? null
+      insideDialog = screen.getByTestId("confirmation-dialog").contains(active)
+      return true
+    })
+    Object.defineProperty(document, "execCommand", {
+      value: execCommand,
+      writable: true,
+      configurable: true,
+    })
+
+    render(
+      <ConfirmationDialog
+        open
+        onOpenChange={vi.fn()}
+        message="Danger action"
+        confirmText={confirmText}
+        onConfirm={vi.fn()}
+      />
+    )
+
+    fireEvent.click(screen.getByLabelText("Copy confirmation text"))
+
+    await waitFor(() =>
+      expect(screen.getByLabelText("Copied")).toBeInTheDocument()
+    )
+    expect(execCommand).toHaveBeenCalledWith("copy")
+    expect(copiedText).toBe(confirmText)
+    expect(insideDialog).toBe(true)
+    expect(document.querySelector("textarea")).toBeNull()
+  })
+
+  it("puts children before the prompt, and the prompt right above its input", () => {
+    render(
+      <ConfirmationDialog
+        open
+        onOpenChange={vi.fn()}
+        message="Danger action"
+        confirmText={confirmText}
+        onConfirm={vi.fn()}
+      >
+        <textarea data-testid="reason" />
+      </ConfirmationDialog>
+    )
+
+    const warning = screen.getByText("This action cannot be undone.")
+    const reason = screen.getByTestId("reason")
+    const prompt = screen.getByTestId("confirmation-text").parentElement as HTMLElement
+    const input = screen.getByTestId("confirmation-input")
+    const follows = (a: Node, b: Node) =>
+      Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
+
+    expect(follows(warning, reason)).toBe(true)
+    expect(follows(reason, prompt)).toBe(true)
+    expect(follows(prompt, input)).toBe(true)
+    expect(prompt.parentElement).toBe(input.parentElement)
+    expect(input).toHaveAttribute("aria-describedby", prompt.id)
+  })
+
   describe("simple mode", () => {
     const base = { open: true, onOpenChange: vi.fn(), message: "Sure?" }
 

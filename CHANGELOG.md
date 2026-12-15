@@ -6,6 +6,15 @@ All notable changes to this registry are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `confirmation-dialog`: typed mode shows `children` (a reason field, say) right after the message,
+  and moves the "Type <phrase> to confirm." prompt out of the header to sit directly above its input,
+  which it now describes. The input's label is visually hidden; the prompt is the visible label.
+- `confirmation-dialog`: the copy button works on plain http. Its execCommand fallback appended the
+  textarea to `<body>`, where the dialog's focus trap pulled focus back and dropped the selection; the
+  textarea now sits beside the button inside the dialog.
+
 ## [0.5.2] - 2026-10-23
 
 ### Fixed

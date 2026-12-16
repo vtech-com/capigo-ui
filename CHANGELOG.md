@@ -6,6 +6,8 @@ All notable changes to this registry are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-16
+
 ### Fixed
 
 - `confirmation-dialog`: typed mode shows `children` (a reason field, say) right after the message,
@@ -91,7 +93,8 @@ All notable changes to this registry are recorded here. The format follows
   status. Composes `alert-dialog`, `badge`, `button`, `button-group`, `dropdown-menu` and
   `tooltip`, plus `lucide-react`.
 
-[Unreleased]: https://github.com/vtech-com/capigo-ui/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/vtech-com/capigo-ui/compare/v0.5.3...HEAD
+[0.5.3]: https://github.com/vtech-com/capigo-ui/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/vtech-com/capigo-ui/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/vtech-com/capigo-ui/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/vtech-com/capigo-ui/compare/v0.4.0...v0.5.0

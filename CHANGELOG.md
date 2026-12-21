@@ -6,6 +6,8 @@ All notable changes to this registry are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-21
+
 ### Added
 
 - `money-range-filter`: `MoneyRangeFilter`, a controlled toolbar filter for picking an exact
@@ -14,6 +16,8 @@ All notable changes to this registry are recorded here. The format follows
   `formatAmount`, slot `classNames`, live thousands grouping with stable caret positioning, and
   accessible validation when `min > max`. Composes `button`, `input`, `label` and `popover`, plus
   `lucide-react`.
+- Local Vite + Tailwind v4 component preview app (`npm run dev`) rendering every registry item demo
+  with a filter sidebar and Light/Dark toggle.
 
 ## [0.5.3] - 2026-12-16
 
@@ -102,7 +106,8 @@ All notable changes to this registry are recorded here. The format follows
   status. Composes `alert-dialog`, `badge`, `button`, `button-group`, `dropdown-menu` and
   `tooltip`, plus `lucide-react`.
 
-[Unreleased]: https://github.com/vtech-com/capigo-ui/compare/v0.5.3...HEAD
+[Unreleased]: https://github.com/vtech-com/capigo-ui/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/vtech-com/capigo-ui/compare/v0.5.3...v0.6.0
 [0.5.3]: https://github.com/vtech-com/capigo-ui/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/vtech-com/capigo-ui/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/vtech-com/capigo-ui/compare/v0.5.0...v0.5.1

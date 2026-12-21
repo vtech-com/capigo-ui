@@ -6,6 +6,15 @@ All notable changes to this registry are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `money-range-filter`: `MoneyRangeFilter`, a controlled toolbar filter for picking an exact
+  decimal-string money range (`{ min?: string; max?: string }`) inside a popover, plus
+  `compareDecimalStrings`. Supports optional `presets`, `allowNegative`, `fractionDigits`,
+  `formatAmount`, slot `classNames`, live thousands grouping with stable caret positioning, and
+  accessible validation when `min > max`. Composes `button`, `input`, `label` and `popover`, plus
+  `lucide-react`.
+
 ## [0.5.3] - 2026-12-16
 
 ### Fixed

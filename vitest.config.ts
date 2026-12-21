@@ -14,6 +14,7 @@ export default defineConfig({
       { find: /^@\/components\/confirmation-dialog$/, replacement: src("confirmation-dialog/confirmation-dialog.tsx") },
       { find: /^@\/components\/copy-button$/, replacement: src("copy-button/copy-button.tsx") },
       { find: /^@\/components\/tag-input$/, replacement: src("tag-input/tag-input.tsx") },
+      { find: /^@\/components\/money-range-filter$/, replacement: src("money-range-filter/money-range-filter.tsx") },
       { find: /^@\//, replacement: src("") },
     ],
   },

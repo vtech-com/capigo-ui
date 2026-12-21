@@ -43,6 +43,7 @@ and `tooltip`, plus `lucide-react`. `progress-circle` needs nothing beyond `cn`.
 
 ```bash
 npm install
+npm run dev            # local preview of every component demo at http://localhost:5173
 npm run build          # shadcn build: writes public/r/
 npm run typecheck
 npm run lint

@@ -20,6 +20,7 @@
       "@/components/confirmation-dialog": ["./src/confirmation-dialog/confirmation-dialog.tsx"],
       "@/components/copy-button": ["./src/copy-button/copy-button.tsx"],
       "@/components/tag-input": ["./src/tag-input/tag-input.tsx"],
+      "@/components/money-range-filter": ["./src/money-range-filter/money-range-filter.tsx"],
       "@/*": ["./src/*"]
     }
   },

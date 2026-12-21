@@ -98,6 +98,27 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "money-range-filter",
+      "type": "registry:component",
+      "title": "Money Range Filter",
+      "description": "A toolbar filter that picks an exact decimal-string money range inside a popover, with optional presets, live thousands grouping, and string-based range validation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/money-range-filter/money-range-filter.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

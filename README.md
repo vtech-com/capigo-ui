@@ -10,6 +10,7 @@ usable in any shadcn app. MIT licensed.
 | `confirmation-dialog` | A confirmation dialog, simple or type-to-confirm, with its buttons on one row at every width. |
 | `copy-button` | A button that copies a value with a short burst, and `CopyableCode`: a code with that button beside it. |
 | `tag-input` | Tags on a row: a chip, a line of chips ending in "+N", and a combobox entry that offers the tags the row does not carry. |
+| `money-range-filter` | A toolbar filter that picks an exact decimal-string money range inside a popover, with optional presets and live thousands grouping. |
 
 ## Install
 
@@ -36,7 +37,7 @@ npx shadcn@latest add ./capigo-ui/public/r/status-split-pill.json
 
 Each item lands in your `components` alias as `<item>.tsx`. `status-split-pill` installs the
 shadcn primitives it composes: `alert-dialog`, `badge`, `button`, `button-group`, `dropdown-menu`
-and `tooltip`, plus `lucide-react`. `progress-circle` needs nothing beyond `cn`. `confirmation-dialog` installs `alert-dialog`, `button`, `input` and `label`, plus `lucide-react`. `copy-button` installs `button` and `tooltip`, plus `lucide-react`. `tag-input` installs `badge`, `button`, `input` and `popover`, plus `lucide-react`. Releases are listed in [CHANGELOG.md](CHANGELOG.md).
+and `tooltip`, plus `lucide-react`. `progress-circle` needs nothing beyond `cn`. `confirmation-dialog` installs `alert-dialog`, `button`, `input` and `label`, plus `lucide-react`. `copy-button` installs `button` and `tooltip`, plus `lucide-react`. `tag-input` installs `badge`, `button`, `input` and `popover`, plus `lucide-react`. `money-range-filter` installs `button`, `input`, `label` and `popover`, plus `lucide-react`. Releases are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Develop
 
@@ -432,6 +433,49 @@ compact entry. Enter is ignored while an IME is composing.
   overflowLabel={(hidden) => `${hidden.length} more`}
 />
 ```
+
+## `money-range-filter`
+
+A controlled toolbar filter for an exact decimal-string money range (`{ min?: string; max?: string }`). Amounts are never converted to `number`; range validation uses `compareDecimalStrings` directly.
+
+The trigger shows `{label}` when empty, `{label}: {min} – {max}` when both ends are set, and `{label}: ≥ {min}` or `{label}: ≤ {max}` when one end is set. Inside the popover, inputs format thousands while typing and keep the caret stable. Apply commits, Clear resets and commits, and Escape or an outside click discards the draft.
+
+### `MoneyRangeFilter` props
+
+| Prop | Type | Default | Purpose |
+|---|---|---|---|
+| `value` | `MoneyRange` | — | Controlled range: `{ min?: string; max?: string }` as plain decimal strings. |
+| `onValueChange` | `(next: MoneyRange) => void` | — | Called on Apply or Clear. |
+| `label` | `string` | — | Filter name shown on the trigger. |
+| `presets` | `{ label: string; value: MoneyRange }[]` | — | Optional buttons above the inputs that fill both ends. |
+| `allowNegative` | `boolean` | `false` | Allows a leading `-` in both inputs. |
+| `fractionDigits` | `number` | `0` | Caps the fractional digits accepted. |
+| `formatAmount` | `(decimal: string) => string` | `.` grouping | Formats each end in the trigger summary. |
+| `labels` | `{ from, to, apply, clear, invalidRange }` | — | Every visible string inside the popover. |
+| `className` | `string` | — | Extra classes on the trigger button. |
+| `classNames` | slot map | — | `trigger`, `content`, `input`, `preset`. |
+| `disabled` | `boolean` | `false` | Disables the trigger button. |
+
+```tsx
+<MoneyRangeFilter
+  value={balance}
+  onValueChange={setBalance}
+  label="Balance"
+  presets={[
+    { label: "Under 1M", value: { max: "1000000" } },
+    { label: "1M – 5M", value: { min: "1000000", max: "5000000" } },
+  ]}
+  labels={{
+    from: "From",
+    to: "To",
+    apply: "Apply",
+    clear: "Clear",
+    invalidRange: "Minimum cannot exceed maximum",
+  }}
+/>
+```
+
+`src/money-range-filter/money-range-filter-demo.tsx` renders an integer filter with presets and a signed decimal filter.
 
 ## License
 
